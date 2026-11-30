@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathwise · Sign in</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .split{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+  .left{background:radial-gradient(800px 400px at 0 0,#3730a3 0,transparent 60%),radial-gradient(700px 500px at 100% 100%,#0f766e 0,transparent 60%),#0f1229;color:#fff;padding:48px;display:flex;flex-direction:column}
+  .left h1{font-size:34px;letter-spacing:-.02em;margin-top:auto;max-width:520px}
+  .left p{color:#c7cbe0;margin-top:12px;max-width:480px;font-size:15px}
+  .mini{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:560px}
+  .mini div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px}
+  .mini b{display:block;font-size:20px}
+  .mini span{font-size:12px;color:#aab0d4}
+  .right{display:grid;place-items:center;padding:40px}
+  .form{width:min(420px,100%)}
+  .rolecard{display:flex;gap:14px;align-items:center;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);margin-bottom:10px;transition:.15s}
+  .rolecard:hover{border-color:var(--primary);background:var(--primary-50);text-decoration:none}
+  .rolecard .li-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+  .or{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:12px;margin:18px 0}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  @media(max-width:900px){.split{grid-template-columns:1fr}.left{display:none}}
+</style>
+</head>
+<body style="padding-bottom:0">
+<div class="split">
+  <div class="left">
+    <div class="row"><span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#818cf8,#2dd4bf);display:grid;place-items:center">◈</span><b style="font-size:18px">Pathwise</b></div>
+    <h1>Two students. Same score. Very different stories.</h1>
+    <p>Pathwise looks at how an answer was reached, not only whether it was right, so support can be targeted instead of generic.</p>
+    <div class="mini">
+      <div><b>80%</b><span>Student A · fast, few changes</span></div>
+      <div><b>80%</b><span>Student B · slow on multi-step, many revisits</span></div>
+      <div><b>2</b><span>different support plans</span></div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="form">
+      <h1>Welcome back</h1>
+      <p class="muted mt8">Sign in with your institute account.</p>
+      <div class="card flat mt16" data-note="Institute SSO first|Most Indian institutes already issue Google Workspace or Microsoft 365 accounts. SSO plus Moodle / Google Classroom / ERP integration means no new passwords and automatic class-list sync.">
+        <a class="btn lg block primary" href="faculty-dashboard.html">🎓 Sign in with institute Google Workspace / Microsoft 365</a>
+        <a class="btn lg block mt8" href="faculty-dashboard.html">↗ Open from Moodle / Google Classroom</a>
+        <div class="or">prototype shortcut: choose a perspective</div>
+        <a class="rolecard" href="faculty-dashboard.html"><span class="li-ico bg-primary">👩‍🏫</span><div><b>Faculty</b><p class="muted small">Dr. Meera Iyer · build assessments, review insights</p></div><span style="margin-left:auto">→</span></a>
+        <a class="rolecard" href="student-dashboard.html"><span class="li-ico bg-teal">🧑‍🎓</span><div><b>Student</b><p class="muted small">Arjun Sharma · B.Tech CSE · take MSE-1, see feedback</p></div><span style="margin-left:auto">→</span></a>
+      </div>
+      <p class="faint small mt16" data-note="Trust starts at the door|The privacy promise is visible before anyone signs in, not buried. Links to the Trust & data centre.">By signing in you accept your institute’s consent notice under the DPDP Act, 2023. <a href="trust-center.html">See exactly what Pathwise records →</a></p>
+    </div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

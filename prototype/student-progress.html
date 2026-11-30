@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathwise · Progress</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-role="student">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="page-head">
+        <div><h1>Your progress · CY1101</h1><p>Every assessment adds to a picture of how you’re growing, not only in marks, but in how you work.</p></div>
+        <select class="select" style="width:200px"><option>Odd Semester 2026–27 · all assessments</option></select>
+      </div>
+
+      <div class="grid g4" data-note="Longitudinal dimensions|Section 10’s table, Earlier vs Later: accuracy, time on application questions, answer revisions, and topic gaps, shown as four headline changes.">
+        <div class="card stat"><div class="label">Accuracy</div><div class="value">62% → 81%</div><div class="delta up">▲ stronger on assessed concepts</div></div>
+        <div class="card stat"><div class="label">Avg time · application Qs</div><div class="value">4m10 → 2m55</div><div class="delta up">▲ improved fluency</div></div>
+        <div class="card stat"><div class="label">Answer revisions</div><div class="value" style="font-size:22px">Frequent → Occasional</div><div class="delta up">▲ growing confidence</div></div>
+        <div class="card stat"><div class="label">Mole-ratio gap</div><div class="value" style="font-size:22px">Recurring → Resolved</div><div class="delta up">▲ practice is working</div></div>
+      </div>
+
+      <div class="grid g-2-1 mt16">
+        <div class="card">
+          <div class="card-head"><div><h3>Accuracy and pace across assessments</h3><p>Includes Quiz 3 (projected from practice)</p></div><div class="legend"><span><i class="dot-i" style="background:#4f46e5"></i>Accuracy</span><span><i class="dot-i" style="background:#0d9488"></i>Time on application Qs</span><span><i class="dot-i" style="background:#cbd5e1"></i>Class avg accuracy</span></div></div>
+          <svg viewBox="0 0 640 260" width="100%" role="img" aria-label="Accuracy rising from 62 to 81 percent while time on application questions falls">
+            <g stroke="#eef0f5"><line x1="50" y1="30" x2="620" y2="30"/><line x1="50" y1="80" x2="620" y2="80"/><line x1="50" y1="130" x2="620" y2="130"/><line x1="50" y1="180" x2="620" y2="180"/><line x1="50" y1="220" x2="620" y2="220" stroke="#e2e8f0"/></g>
+            <g font-size="11" fill="#94a3b8" text-anchor="end"><text x="42" y="34">100%</text><text x="42" y="84">80%</text><text x="42" y="134">60%</text><text x="42" y="184">40%</text></g>
+            <g font-size="11" fill="#94a3b8"><text x="622" y="34" text-anchor="end">5m</text><text x="622" y="214" text-anchor="end">0m</text></g>
+            <!-- class avg -->
+            <polyline fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4" points="90,152 260,145 430,145 590,140"/>
+            <!-- time on application: 4:10, 3:50, 4:10(MSE-1 harder), 2:55 ; scale 5m=30,0=220 -->
+            <polyline fill="none" stroke="#0d9488" stroke-width="2.5" points="90,62 260,74 430,62 590,109"/>
+            <g fill="#0d9488"><circle cx="90" cy="62" r="4"/><circle cx="260" cy="74" r="4"/><circle cx="430" cy="62" r="4"/><circle cx="590" cy="109" r="4" fill="#fff" stroke="#0d9488" stroke-width="2"/></g>
+            <!-- accuracy 62,74,80,81 : y = 30+ (100-v)*2.5 -->
+            <polyline fill="none" stroke="#4f46e5" stroke-width="3" points="90,125 260,95 430,80 590,77.5"/>
+            <g fill="#4f46e5"><circle cx="90" cy="125" r="5"/><circle cx="260" cy="95" r="5"/><circle cx="430" cy="80" r="5"/><circle cx="590" cy="77.5" r="5" fill="#fff" stroke="#4f46e5" stroke-width="2.5"/></g>
+            <g font-size="12" font-weight="700" fill="#4f46e5" text-anchor="middle"><text x="90" y="113">62%</text><text x="260" y="85">74%</text><text x="430" y="70">80%</text><text x="590" y="66">81%</text></g>
+            <g font-size="12" fill="#64748b" text-anchor="middle"><text x="90" y="242">Unit Test 1</text><text x="260" y="242">Unit Test 2</text><text x="430" y="242">MSE-1</text><text x="590" y="242">Quiz 3 (proj.)</text></g>
+          </svg>
+        </div>
+        <div class="card" data-note="Personal baseline (added)|Pace is compared to Arjun’s OWN history first. A student who is naturally deliberate isn’t penalized against faster peers; what matters is their trend.">
+          <div class="card-head"><h3>You vs. your own baseline</h3><span class="badge violet">Added</span></div>
+          <p class="muted small">How your pace on each question type compares to your first two unit tests.</p>
+          <div class="hbar mt12" style="grid-template-columns:120px 1fr 60px"><span>Direct concept</span><div class="meter green"><i style="width:82%"></i></div><b class="up">−18%</b></div>
+          <div class="hbar" style="grid-template-columns:120px 1fr 60px"><span>Numeric</span><div class="meter green"><i style="width:70%"></i></div><b class="up">−12%</b></div>
+          <div class="hbar" style="grid-template-columns:120px 1fr 60px"><span>Multi-step</span><div class="meter amber"><i style="width:35%"></i></div><b class="up">−6%</b></div>
+          <div class="callout good mt12 small"><span class="ci">↗</span><div>You’re getting faster everywhere. Multi-step is improving most slowly, and that’s what your practice plan targets.</div></div>
+        </div>
+      </div>
+
+      <div class="card mt16" data-note="Topic mastery over time|A topic × assessment heat strip. Shows whether a gap is persistent (needs action) or a one-off (probably noise).">
+        <div class="card-head"><h3>Topic mastery over time</h3><div class="legend"><span><i class="dot-i h1"></i>&lt;50%</span><span><i class="dot-i h3"></i>60–70%</span><span><i class="dot-i h5"></i>80–90%</span><span><i class="dot-i h6"></i>90%+</span></div></div>
+        <div class="heat" style="grid-template-columns:200px repeat(4,1fr)">
+          <div></div><div class="hh">Unit Test 1</div><div class="hh">Unit Test 2</div><div class="hh">MSE-1</div><div class="hh">Practice (live)</div>
+          <div class="hl">Atomic structure</div><div class="hc h3">64%</div><div class="hc h5">85%</div><div class="hc">—</div><div class="hc h5">88%</div>
+          <div class="hl">Mole &amp; molar mass</div><div class="hc">—</div><div class="hc h4">78%</div><div class="hc h6">100%</div><div class="hc h6">95%</div>
+          <div class="hl">Stoichiometry (mole ratios)</div><div class="hc">—</div><div class="hc h2">55%</div><div class="hc h6">90%</div><div class="hc h6">92%</div>
+          <div class="hl">Limiting reagents</div><div class="hc">—</div><div class="hc">—</div><div class="hc h1">43%</div><div class="hc h5">80%</div>
+          <div class="hl">Reaction types</div><div class="hc">—</div><div class="hc">—</div><div class="hc h6">100%</div><div class="hc">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

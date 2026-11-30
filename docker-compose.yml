@@ -1,0 +1,28 @@
+# Local development infrastructure. Everything runs on this machine; no cloud services.
+name: pathwise
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pathwise-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pathwise
+      POSTGRES_PASSWORD: pathwise_local_dev
+      POSTGRES_DB: pathwise
+      TZ: Asia/Kolkata
+      PGTZ: Asia/Kolkata
+    ports:
+      # Bound to localhost only, so the database is not reachable from the network.
+      - "127.0.0.1:5544:5432"
+    volumes:
+      - pathwise_pgdata:/var/lib/postgresql/data
+      - ./backend/infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pathwise -d pathwise"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pathwise_pgdata:

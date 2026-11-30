@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathwise · Faculty home</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-role="faculty">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="page-head">
+        <div><h1>Good morning, Dr. Iyer</h1><p>Mid-Semester Examination 1 (MSE-1) closed 2 days ago. 142 of 145 students submitted. Here’s what the analysis surfaced.</p></div>
+        <div class="row"><a class="btn" href="course-setup.html">＋ New course</a><a class="btn ai" href="assessment-builder.html">✦ Create assessment with AI</a></div>
+      </div>
+
+      <div class="grid g4">
+        <div class="card stat"><div class="label">MSE-1 class average</div><div class="value">74%</div><div class="delta up">▲ 6 pts vs Unit Test 2</div></div>
+        <div class="card stat"><div class="label">Median completion time</div><div class="value">51m</div><div class="delta muted">of 60m allowed</div></div>
+        <div class="card stat" data-note="Students for mentoring|Counts students whose pattern suggests targeted support, not ‘at risk’ labels. Always opens into evidence first (section 8.2)."><div class="label">Suggested mentoring sessions</div><div class="value">6</div><div class="delta muted">patterns, not labels</div></div>
+        <div class="card stat"><div class="label">Questions to review</div><div class="value">3</div><div class="delta down">unusually hard or slow</div></div>
+      </div>
+
+      <div class="grid g-2-1 mt16">
+        <div class="card" data-note="AI insight feed|The home screen leads with interpretations + evidence + next step, so faculty move from ‘what was wrong’ to ‘where attention has most value’. Each item links to its evidence.">
+          <div class="card-head"><div><h2>Needs your attention</h2><p>Generated from MSE-1 · ranked by expected impact</p></div><span class="ai-tag">✦ AI insights</span></div>
+          <div class="list-item"><span class="li-ico bg-rose">⚑</span><div class="grow"><b>Q14 may be ambiguous, not just hard</b><p class="muted">71% incorrect, 2.4× expected time. Top-quartile students split evenly between B and C, which is unusual for a knowledge gap.</p><div class="row mt8"><span class="badge rose">Item quality</span><span class="badge outline">Limiting reagents</span></div></div><a class="btn sm" href="item-analysis.html">Review item</a></div>
+          <div class="list-item"><span class="li-ico bg-amber">⏱</span><div class="grow"><b>11 students are “correct but slow” on multi-step application</b><p class="muted">They score well on direct concept questions but take 1.8–2.6× expected time on stoichiometry chains. Fluency practice is likely more useful than re-teaching.</p><div class="row mt8"><span class="badge amber">Fluency</span><span class="badge outline">Stoichiometry</span></div></div><a class="btn sm" href="class-insights.html">See students</a></div>
+          <div class="list-item"><span class="li-ico bg-violet">↻</span><div class="grow"><b>Limiting reagents has been weak across 2 assessments</b><p class="muted">Class accuracy 58% (Unit Test 2) → 54% (MSE-1). A persistent topic gap may justify a worked-example session.</p><div class="row mt8"><span class="badge violet">Recurring</span><span class="badge outline">CO3</span></div></div><a class="btn sm" href="class-insights.html">Open topic</a></div>
+          <div class="list-item"><span class="li-ico bg-teal">✓</span><div class="grow"><b>Molar mass &amp; mole conversions are solid</b><p class="muted">89% accuracy at near-expected time. Safe to build on in Week 7.</p></div></div>
+        </div>
+
+        <div class="stack lg">
+          <div class="card">
+            <div class="card-head"><h2>Upcoming</h2><a class="small" href="assessment-builder.html">All →</a></div>
+            <div class="list-item"><span class="li-ico bg-primary">✎</span><div class="grow"><b>Quiz 3 · Solutions</b><p class="muted small">Draft · 12 Qs · AI blueprint ready</p></div><span class="badge amber">Draft</span></div>
+            <div class="list-item"><span class="li-ico bg-sky">◷</span><div class="grow"><b>MSE-2 · Reactions</b><p class="muted small">Opens 14 Dec 2026 · 30 Qs · 60 marks</p></div><span class="badge sky">Scheduled</span></div>
+            <div class="list-item"><span class="li-ico bg-green">✓</span><div class="grow"><b>MSE-1 · Stoichiometry</b><p class="muted small">Closed · insights ready</p></div><span class="badge green">Analysed</span></div>
+          </div>
+          <div class="card" data-note="Course readiness|Analysis quality depends on how well the course is mapped (doc 5: ‘question tagging quality affects the analysis’). This meter nudges faculty to finish the mapping.">
+            <h2>Course setup health</h2>
+            <p class="muted small mt8">How well CY1101 is mapped for analysis</p>
+            <div class="hbar mt12"><span>Units &amp; topics extracted</span><div class="meter green"><i style="width:100%"></i></div><b>100%</b></div>
+            <div class="hbar"><span>COs &amp; CO–PO mapping approved</span><div class="meter"><i style="width:86%"></i></div><b>86%</b></div>
+            <div class="hbar"><span>Questions tagged</span><div class="meter amber"><i style="width:72%"></i></div><b>72%</b></div>
+            <a class="btn sm mt12" href="course-setup.html">Finish mapping →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Your courses</div>
+      <div class="grid g3">
+        <a class="card" href="course-setup.html" style="color:inherit;text-decoration:none"><div class="row between"><span class="badge primary">CY1101 · Sec A</span><span class="muted small">145 students</span></div><h3 class="mt12">Fundamentals of Chemistry</h3><p class="muted small">B.Tech CSE · 5 units · 5 COs · 4 assessments</p><div class="meter mt12"><i style="width:62%"></i></div><p class="faint small mt8">Week 8 of 16</p></a>
+        <div class="card"><div class="row between"><span class="badge teal">CY1101 · Sec B</span><span class="muted small">98 students</span></div><h3 class="mt12">Fundamentals of Chemistry</h3><p class="muted small">B.Tech ECE · shares syllabus with Section A</p><div class="meter teal mt12"><i style="width:62%"></i></div><p class="faint small mt8">Week 8 of 16</p></div>
+        <div class="card"><div class="row between"><span class="badge violet">CY2103</span><span class="muted small">41 students</span></div><h3 class="mt12">Physical Chemistry</h3><p class="muted small">Syllabus processing…</p><div class="meter amber mt12"><i style="width:20%"></i></div><p class="faint small mt8">Setup in progress</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

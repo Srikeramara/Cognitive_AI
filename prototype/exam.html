@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathwise · MSE-1 (live)</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  body{background:#f3f4f8}
+  .xhead{height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;z-index:10}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;padding:6px 14px;border-radius:10px;background:var(--primary-50);color:var(--primary-600)}
+  .xwrap{display:grid;grid-template-columns:230px minmax(0,1fr) 330px;gap:18px;padding:20px 24px;max-width:1500px;margin:0 auto}
+  .navgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+  .navgrid button{aspect-ratio:1;border-radius:9px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:12.5px;cursor:pointer;position:relative;color:var(--ink-2)}
+  .navgrid button.ans{background:var(--primary-50);border-color:var(--primary-100);color:var(--primary-600)}
+  .navgrid button.cur{outline:2px solid var(--primary);outline-offset:1px}
+  .navgrid button.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#f59e0b}
+  .qcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow)}
+  .qtext{font-size:17px;line-height:1.6;margin-top:14px}
+  .optn{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;margin-top:10px;cursor:pointer;background:#fff;transition:.1s;font-size:15px}
+  .optn:hover{border-color:#c7cdf5}
+  .optn .k{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--line-2);font-weight:700;flex:none}
+  .optn.sel{border-color:var(--primary);background:var(--primary-50)}
+  .optn.sel .k{background:var(--primary);color:#fff}
+  .conf{display:flex;gap:6px}
+  .conf button{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-size:12.5px;cursor:pointer;font-weight:550}
+  .conf button.on{border-color:var(--violet);background:var(--violet-50);color:var(--violet)}
+  .log{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;max-height:430px;overflow:auto;background:#0f1229;color:#c7cbe0;border-radius:10px;padding:10px}
+  .log div{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05);display:grid;grid-template-columns:50px 1fr;gap:8px}
+  .log .t{color:#6b7096}
+  .log .e-answer_selected{color:#a5b4fc}.log .e-answer_changed{color:#fcd34d}.log .e-navigate{color:#5eead4}.log .e-flag{color:#fdba74}.log .e-confidence{color:#c4b5fd}.log .e-revisit{color:#f9a8d4}
+  .log div.new{animation:flash2 1s}
+  @keyframes flash2{from{background:rgba(129,140,248,.25)}to{background:transparent}}
+  .tool{display:flex;gap:6px}
+</style>
+</head>
+<body>
+<header class="xhead">
+  <span style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#818cf8,#2dd4bf);display:grid;place-items:center;color:#fff">◈</span>
+  <div><b>MSE-1 · Fundamentals of Chemistry</b><div class="muted small">CY1101 · Arjun Sharma · Roll No. 24CSE1047</div></div>
+  <div class="spacer" style="flex:1"></div>
+  <span class="badge green" id="saved">● Saved</span>
+  <span class="muted small" data-note="Visible capture indicator|A persistent, calm indicator that timing & navigation are being recorded, with a link to details. No hidden monitoring.">⛨ Timing &amp; navigation recorded · <a href="trust-center.html#student">details</a></span>
+  <div class="timer" id="timer">41:12</div>
+  <button class="btn primary" id="submitBtn">Submit</button>
+</header>
+
+<div class="xwrap">
+  <aside>
+    <div class="card">
+      <div class="row between"><h4>Questions</h4><span class="muted small" id="answeredCount"></span></div>
+      <div class="navgrid" id="navgrid"></div>
+      <div class="legend mt12" style="flex-direction:column;gap:6px">
+        <span><i class="dot-i" style="background:var(--primary-100);border:1px solid var(--primary)"></i>Answered</span>
+        <span><i class="dot-i" style="background:#f59e0b"></i>Flagged for review</span>
+        <span><i class="dot-i" style="background:#fff;border:1px solid var(--line)"></i>Not yet answered</span>
+      </div>
+    </div>
+    <div class="card mt12">
+      <h4>Tools</h4>
+      <div class="stack mt8"><button class="btn sm">🧮 Calculator</button><button class="btn sm">⚛ Periodic table</button><button class="btn sm">📝 Scratch pad</button></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="qcard">
+      <div class="row between">
+        <div class="row"><span class="badge primary" id="qnum">Question 7 of 25</span><span class="badge outline" id="qtopic"></span><span class="badge">2 marks</span></div>
+        <button class="btn sm" id="flagBtn">⚑ Flag for review</button>
+      </div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts" class="mt12"></div>
+      <div class="row between mt24" style="padding-top:16px;border-top:1px solid var(--line-2)" data-note="Optional confidence|One-tap self-rating. Combined with correctness it yields four quadrants (confident-right, confident-wrong, unsure-right, unsure-wrong): a metacognition signal.">
+        <div class="row"><span class="muted small">How confident are you?</span><div class="conf" id="conf"><button data-c="low">Low</button><button data-c="med">Medium</button><button data-c="high">High</button></div><span class="badge violet">Optional</span></div>
+      </div>
+    </div>
+    <div class="row between mt16">
+      <button class="btn lg" id="prevBtn">← Previous</button>
+      <button class="btn lg primary" id="nextBtn">Next →</button>
+    </div>
+  </main>
+
+  <aside>
+    <div class="card" data-note="What the cognitive layer receives (prototype only)|This panel would NOT exist for real students. It demonstrates the permitted event stream from section 5: timestamps, navigation, revisits, answer changes, confidence. Try changing an answer.">
+      <div class="card-head"><div><h4>Captured events</h4><p>Prototype-only view of the event stream</p></div><span class="badge amber">Demo</span></div>
+      <div class="log" id="log"></div>
+      <div class="grid g2 mt12 small">
+        <div class="card flat" style="padding:10px"><div class="muted">On this question</div><b id="dwell" style="font-size:18px">0s</b><div class="faint" id="expected">expected —</div></div>
+        <div class="card flat" style="padding:10px"><div class="muted">Changes / visits</div><b id="chg" style="font-size:18px">0 / 1</b><div class="faint">this question</div></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h2>Submit MSE-1?</h2>
+    <p class="muted mt8" id="modalSummary"></p>
+    <div class="callout info mt16 small"><span class="ci">✦</span><div>Your personal feedback will be ready once Dr. Iyer declares the results.</div></div>
+    <div class="row mt16" style="justify-content:flex-end"><button class="btn" id="cancelSubmit">Keep working</button><a class="btn primary" href="student-results.html">Submit &amp; finish</a></div>
+  </div>
+</div>
+
+<script>
+const Q = [
+  {t:'Mole & molar mass', e:60, q:'What is the molar mass of calcium carbonate, CaCO₃?', o:['68.08 g/mol','100.09 g/mol','116.09 g/mol','84.01 g/mol']},
+  {t:'Mole & molar mass', e:60, q:'How many moles of water are in 36.0 g of H₂O?', o:['0.50 mol','1.0 mol','2.0 mol','3.0 mol']},
+  {t:'Stoichiometry', e:90, q:'Balance the equation: __C₃H₈ + __O₂ → __CO₂ + __H₂O. What is the coefficient of O₂?', o:['3','4','5','7']},
+  {t:'Stoichiometry', e:150, q:'How many grams of water are produced when 4.0 g of H₂ reacts completely with excess O₂? (2H₂ + O₂ → 2H₂O)', o:['18 g','36 g','9.0 g','72 g']},
+  {t:'Stoichiometry', e:180, q:'How many grams of CO₂ are produced when 22.0 g of propane (C₃H₈) burns in excess oxygen? (C₃H₈ + 5O₂ → 3CO₂ + 4H₂O)', o:['22.0 g','44.0 g','66.0 g','132 g']},
+  {t:'Reaction types', e:60, q:'Which of the following is a precipitation reaction?', o:['AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)','HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)','2H₂(g) + O₂(g) → 2H₂O(g)','CaCO₃(s) → CaO(s) + CO₂(g)']},
+  {t:'Limiting reagents', e:150, q:'A reaction vessel contains 5.0 mol N₂ and 9.0 mol H₂. For N₂ + 3H₂ → 2NH₃, which reactant is limiting?', o:['N₂','H₂','Neither, they are in exact ratio','Both are limiting']},
+];
+const topics=['Limiting reagents','Stoichiometry','Reaction types','Mole & molar mass'];
+for(let i=Q.length;i<25;i++) Q.push({t:topics[i%4], e:90+(i%3)*45, q:`Sample question ${i+1}. Placeholder content for the prototype (${topics[i%4]}).`, o:['Option A','Option B','Option C','Option D']});
+
+const S = Q.map(()=>({a:null,f:false,c:null,changes:0,visits:0,time:0}));
+// seeded history so the navigator looks mid-exam
+[[0,1,52],[1,2,48],[2,2,174],[3,1,231],[4,2,268],[5,0,41]].forEach(([i,a,t])=>{S[i].a=a;S[i].time=t;S[i].visits=1});
+S[2].f=true;S[2].changes=2;S[2].visits=2;S[3].c='med';
+let cur=6, elapsed=18*60+48, qStart=Date.now(), remaining=41*60+12;
+
+const $=id=>document.getElementById(id);
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const log=(type,detail)=>{const d=document.createElement('div');d.className='new e-'+type;d.innerHTML=`<span class="t">${fmt(elapsed)}</span><span>${type} <span style="color:#8d92b8">${detail}</span></span>`;$('log').prepend(d);
+  $('saved').textContent='● Saving…';$('saved').className='badge amber';setTimeout(()=>{$('saved').textContent='● Saved';$('saved').className='badge green'},600)};
+[['00:00','session_start','consent=true, confidence=on'],['00:52','answer_selected','Q1 → B'],['02:51','skip','Q3 (no answer)'],['07:42','revisit','Q3'],['08:10','answer_changed','Q3 B → C'],['08:39','flag','Q3'],['17:20','confidence','Q4 = medium']].forEach(([t,e,d])=>{const x=document.createElement('div');x.className='e-'+e;x.innerHTML=`<span class="t">${t}</span><span>${e} <span style="color:#8d92b8">${d}</span></span>`;$('log').prepend(x)});
+
+function render(){
+  const q=Q[cur], s=S[cur];
+  $('qnum').textContent=`Question ${cur+1} of 25`; $('qtopic').textContent=q.t; $('qtext').textContent=q.q;
+  $('opts').innerHTML=q.o.map((o,i)=>`<div class="optn ${s.a===i?'sel':''}" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${o}</span></div>`).join('');
+  $('opts').querySelectorAll('.optn').forEach(el=>el.onclick=()=>choose(+el.dataset.i));
+  $('flagBtn').textContent=s.f?'⚑ Flagged':'⚑ Flag for review'; $('flagBtn').className='btn sm'+(s.f?' primary':'');
+  document.querySelectorAll('#conf button').forEach(b=>b.classList.toggle('on',b.dataset.c===s.c));
+  $('navgrid').innerHTML=S.map((x,i)=>`<button class="${x.a!==null?'ans':''} ${x.f?'flag':''} ${i===cur?'cur':''}" data-i="${i}">${i+1}</button>`).join('');
+  $('navgrid').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  $('answeredCount').textContent=`${S.filter(x=>x.a!==null).length}/25 answered`;
+  $('prevBtn').disabled=cur===0; $('nextBtn').textContent=cur===24?'Review & submit':'Next →';
+  $('expected').textContent='expected '+fmt(q.e).replace(/^0/,'');
+  $('chg').textContent=`${s.changes} / ${s.visits}`;
+}
+function choose(i){const s=S[cur]; if(s.a===i)return; if(s.a===null) log('answer_selected',`Q${cur+1} → ${'ABCD'[i]}`); else {s.changes++; log('answer_changed',`Q${cur+1} ${'ABCD'[s.a]} → ${'ABCD'[i]}`)} s.a=i; render();}
+function go(i){ if(i<0||i>24||i===cur)return; const spent=Math.round((Date.now()-qStart)/1000); S[cur].time+=spent;
+  const from=cur; cur=i; S[cur].visits++; qStart=Date.now();
+  log(S[cur].visits>1?'revisit':'navigate',`Q${from+1} → Q${cur+1} (dwell ${spent}s)`); render();}
+$('prevBtn').onclick=()=>go(cur-1);
+$('nextBtn').onclick=()=>cur===24?openModal():go(cur+1);
+$('flagBtn').onclick=()=>{S[cur].f=!S[cur].f; log('flag',`Q${cur+1} ${S[cur].f?'on':'off'}`); render();};
+document.querySelectorAll('#conf button').forEach(b=>b.onclick=()=>{S[cur].c=b.dataset.c; log('confidence',`Q${cur+1} = ${b.textContent.toLowerCase()}`); render();});
+function openModal(){const a=S.filter(x=>x.a!==null).length,f=S.filter(x=>x.f).length;$('modalSummary').textContent=`You’ve answered ${a} of 25 questions${f?` and have ${f} flagged for review`:''}. ${25-a?`${25-a} unanswered questions will get zero marks.`:''}`;$('modal').classList.add('on');}
+$('submitBtn').onclick=openModal; $('cancelSubmit').onclick=()=>$('modal').classList.remove('on');
+S[cur].visits=1;
+setInterval(()=>{elapsed++;remaining=Math.max(0,remaining-1);$('timer').textContent=fmt(remaining);$('dwell').textContent=Math.round((Date.now()-qStart)/1000)+S[cur].time+'s';},1000);
+render();
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>

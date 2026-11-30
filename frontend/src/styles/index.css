@@ -1,0 +1,75 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/*
+  Pathwise colour system
+  - brand (royal indigo): primary actions, focus, selection. 600 = #3343d1 (AA on white for text and buttons).
+  - teal: growth, progress, "doing well".
+  - amber: attention, flags, the single warm accent (used sparingly).
+  - status: success / warning / danger / info map to green / amber / red / sky.
+  - learning-pattern colours are fixed app-wide so a pattern always looks the same.
+  - neutrals: slate on a soft canvas (#f5f6fa) to reduce glare during long exams.
+*/
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-brand-50: #eef1fe;
+  --color-brand-100: #dde3fd;
+  --color-brand-200: #bbc6fb;
+  --color-brand-300: #8fa0f6;
+  --color-brand-400: #6577ee;
+  --color-brand-500: #4555e3;
+  --color-brand-600: #3343d1;
+  --color-brand-700: #2a36ab;
+  --color-brand-800: #262f88;
+  --color-brand-900: #1f2766;
+
+  --color-canvas: #f5f6fa;
+  --color-ink: #0f172a;
+
+  --color-pattern-fluent: #16a34a;
+  --color-pattern-slow: #d97706;
+  --color-pattern-error: #e11d48;
+  --color-pattern-struggling: #7c3aed;
+  --color-pattern-unknown: #64748b;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.05);
+  --shadow-pop: 0 12px 40px rgb(15 23 42 / 0.18);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas text-ink;
+    font-feature-settings: "cv11", "ss01";
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+@keyframes pw-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-in {
+  animation: pw-fade-in 160ms ease-out;
+}

@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local runtime data (logs, uploaded files) — never committed
+backend/var/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+
+# Test-failure ledger: local records of failing tests (see test-failures/README.md)
+test-failures/open/
+test-failures/INDEX.md
+
+# Never published: submission deck and videos (not code), local tool settings, build info, credentials
+deck/
+.claude/
+*.tsbuildinfo
+*.log
+coverage/
+*.pem
+*.key
+*.p12
+credentials*.json
+*service-account*.json
+application_default_credentials.json

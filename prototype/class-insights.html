@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathwise · Class insights</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .ab{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ab .card{padding:14px}
+  .pattern-tag{font-size:11px}
+  #scatter circle{cursor:pointer}
+</style>
+</head>
+<body data-role="faculty">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="page-head">
+        <div><h1>Class insights</h1><p>CY1101 · B.Tech CSE · Section A · 142 submissions</p></div>
+        <div class="row"><select class="select" style="width:230px"><option>MSE-1 · Stoichiometry</option><option>Unit Test 2 · Mole concept</option><option>All assessments</option></select><button class="btn">⇩ Export</button></div>
+      </div>
+
+      <div class="grid g4">
+        <div class="card stat"><div class="label">Average marks</div><div class="value">74%</div><div class="delta up">▲ 6 pts vs Unit Test 2</div></div>
+        <div class="card stat"><div class="label">Concept vs application gap</div><div class="value">−19 pts</div><div class="delta down">application Qs weaker</div></div>
+        <div class="card stat"><div class="label">Median time</div><div class="value">51m</div><div class="delta muted">expected 50m</div></div>
+        <div class="card stat"><div class="label">Items flagged</div><div class="value">3</div><div class="delta"><a href="item-analysis.html">Review →</a></div></div>
+      </div>
+
+      <div class="grid g-3-2 mt16">
+        <div class="card" data-note="Accuracy × time quadrant|The core cognitive view from section 8.2: correct-but-slow, fast-but-error-prone, slow-and-incorrect, fluent. Each dot is a student; time is relative to their expected time, adjusted for PwD compensatory time.">
+          <div class="card-head"><div><h3>Students by accuracy and pace</h3><p>Time is relative to expected (adjusted for PwD compensatory time). Click a dot.</p></div><span class="ai-tag">✦ Cognitive view</span></div>
+          <svg id="scatter" viewBox="0 0 620 360" width="100%" role="img" aria-label="Scatter plot of students by accuracy and time"></svg>
+        </div>
+        <div class="stack lg">
+          <div class="card" data-note="Class-level AI insights with actions|Each insight states the pattern, the evidence and a suggested action. Faculty can accept or dismiss, keeping human judgement central.">
+            <div class="card-head"><h3>What the analysis suggests</h3><span class="ai-tag">✦ AI</span></div>
+            <div class="list-item"><span class="li-ico bg-rose">1</span><div><b>Re-teach limiting reagents with a worked example</b><p class="muted small">54% class accuracy; 62% of errors pick the reactant with the smaller <em>mass</em> instead of fewer <em>moles</em>.</p><div class="row mt8"><button class="btn sm">✓ Plan it</button><button class="btn sm ghost">Dismiss</button></div></div></div>
+            <div class="list-item"><span class="li-ico bg-amber">2</span><div><b>Assign timed practice to 11 “correct but slow” students</b><p class="muted small">Concept accuracy is high; fluency is the bottleneck.</p><div class="row mt8"><button class="btn sm">✓ Send practice set</button><button class="btn sm ghost">Dismiss</button></div></div></div>
+            <div class="list-item"><span class="li-ico bg-violet">3</span><div><b>Check Q14 before re-teaching</b><p class="muted small">The difficulty may be the item, not the topic.</p><a class="btn sm mt8" href="item-analysis.html">Open item →</a></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2 mt16">
+        <div class="card" data-note="Topic × objective heatmap|Section 8.1: topic and learning-objective performance across the class, split by conceptual vs application questions.">
+          <div class="card-head"><h3>Topic performance: concept vs application</h3><div class="legend"><span><i class="dot-i h1"></i>&lt;55</span><span><i class="dot-i h3"></i>65</span><span><i class="dot-i h6"></i>90+</span></div></div>
+          <div class="heat" style="grid-template-columns:170px repeat(3,1fr)">
+            <div></div><div class="hh">Concept</div><div class="hh">Application</div><div class="hh">Avg time ×</div>
+            <div class="hl">Mole concept</div><div class="hc h6">93%</div><div class="hc h5">85%</div><div class="hc h5">0.9×</div>
+            <div class="hl">Stoichiometry</div><div class="hc h5">86%</div><div class="hc h3">66%</div><div class="hc h3">1.5×</div>
+            <div class="hl">Limiting reagents</div><div class="hc h3">68%</div><div class="hc h1">41%</div><div class="hc h1">2.1×</div>
+            <div class="hl">Reaction types</div><div class="hc h5">88%</div><div class="hc h4">79%</div><div class="hc h5">1.0×</div>
+          </div>
+        </div>
+        <div class="card" data-note="Same score, different story|Section 6 made concrete: two students at 80% with different patterns and therefore different support strategies.">
+          <div class="card-head"><h3>Same score, different story</h3><span class="badge">Both 80%</span></div>
+          <div class="ab">
+            <div class="card flat" style="background:var(--green-50);border-color:#cdeed7"><div class="row"><span class="avatar sm" style="background:#16a34a">AR</span><b>Ananya R.</b></div><p class="small mt8">Fast responses (0.8× expected), 2 answer changes, errors spread evenly.</p><span class="badge green mt8">Fluent</span><p class="muted small mt8">→ Extension problems</p></div>
+            <div class="card flat" style="background:var(--amber-50);border-color:#fde7b0"><div class="row"><span class="avatar sm" style="background:#d97706">AS</span><b>Arjun S.</b></div><p class="small mt8">2.1× expected time on multi-step, 9 revisits, errors concentrated in limiting reagents.</p><span class="badge amber mt8">Correct but slow</span><p class="muted small mt8">→ Timed fluency practice</p></div>
+          </div>
+          <a class="btn sm mt12" href="student-profile.html">Open Arjun’s insight →</a>
+        </div>
+      </div>
+
+      <div class="card mt16 pad0" data-note="CO attainment for NBA / NAAC (India)|Indian institutes report Course Outcome attainment for NBA accreditation and NAAC. Since every question is mapped to a CO, direct attainment is computed automatically instead of in spreadsheets.">
+        <div class="card-head" style="padding:16px 18px 0"><div><h3>CO attainment · MSE-1</h3><p>Direct attainment · target: 60% of students scoring ≥ 60% on the CO’s questions</p></div><button class="btn sm">⇩ NBA report</button></div>
+        <table class="table">
+          <thead><tr><th>CO</th><th>Statement</th><th>BTL</th><th>Students ≥ 60%</th><th>Attainment level</th></tr></thead>
+          <tbody>
+            <tr><td><b>CO2</b></td><td>Apply the mole concept to convert between mass, moles and particles</td><td>3</td><td><div class="row"><div class="meter green" style="width:90px"><i style="width:88%"></i></div>88%</div></td><td><span class="badge green">Level 3</span></td></tr>
+            <tr class="hl"><td><b>CO3</b></td><td>Solve stoichiometric problems, including limiting reagent and yield</td><td>3</td><td><div class="row"><div class="meter rose" style="width:90px"><i style="width:52%"></i></div>52%</div></td><td><span class="badge rose">Level 1</span></td></tr>
+            <tr><td><b>CO5</b></td><td>Classify chemical reactions and apply gas laws</td><td>4</td><td><div class="row"><div class="meter green" style="width:90px"><i style="width:81%"></i></div>81%</div></td><td><span class="badge green">Level 3</span></td></tr>
+          </tbody>
+        </table>
+        <p class="muted small" style="padding:0 18px 16px">Combined with Unit Tests, assignments and the End-Semester Exam for final CO attainment. Levels: 1 (&lt; 60%), 2 (60–70%), 3 (&gt; 70%).</p>
+      </div>
+
+      <div class="card mt16 pad0" data-note="Students who may benefit from mentoring|Ranked by pattern strength and persistence, never labelled ‘at risk’. Each row opens evidence before action.">
+        <div class="card-head" style="padding:16px 18px 0"><div><h3>Suggested mentoring sessions</h3><p>Patterns with supporting evidence · faculty decides</p></div><div class="row"><span class="chip on">All patterns</span><span class="chip">Persistent only</span></div></div>
+        <table class="table">
+          <thead><tr><th>Student</th><th>Marks</th><th>Pattern</th><th>Evidence</th><th>Persistence</th><th></th></tr></thead>
+          <tbody>
+            <tr class="hl"><td><div class="row"><span class="avatar sm">AS</span>Arjun Sharma</div></td><td>40/50</td><td><span class="badge amber">Correct but slow</span></td><td class="muted small">2.1× time on multi-step · 9 revisits</td><td><span class="badge">2 assessments</span></td><td><a class="btn sm" href="student-profile.html">Open</a></td></tr>
+            <tr><td><div class="row"><span class="avatar sm" style="background:#e11d48">RS</span>Rahul Singh</div></td><td>29/50</td><td><span class="badge rose">Fast but error-prone</span></td><td class="muted small">0.5× time · misread units on 4 Qs</td><td><span class="badge rose">3 assessments</span></td><td><a class="btn sm" href="student-profile.html">Open</a></td></tr>
+            <tr><td><div class="row"><span class="avatar sm" style="background:#7c3aed">SP</span>Sneha Patil</div></td><td>24/50</td><td><span class="badge violet">Slow &amp; incorrect</span></td><td class="muted small">Gap traces upstream to mole ratios</td><td><span class="badge">1 assessment</span></td><td><a class="btn sm" href="student-profile.html">Open</a></td></tr>
+            <tr><td><div class="row"><span class="avatar sm" style="background:#0284c7">FS</span>Fatima Sheikh</div></td><td>44/50</td><td><span class="badge sky">Strong except one topic</span></td><td class="muted small">Limiting reagent 2/7, all else 100%</td><td><span class="badge">1 assessment</span></td><td><a class="btn sm" href="student-profile.html">Open</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const svg=document.getElementById('scatter'); const W=620,H=360,L=50,R=600,T=20,B=320;
+  // x: time ratio 0.4..2.6 ; y: accuracy 30..100
+  const X=v=>L+(v-0.4)/(2.2)*(R-L), Y=v=>B-(v-30)/70*(B-T);
+  let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  let h=`<rect x="${L}" y="${T}" width="${X(1.2)-L}" height="${Y(70)-T}" fill="#f0fdf4"/><rect x="${X(1.2)}" y="${T}" width="${R-X(1.2)}" height="${Y(70)-T}" fill="#fffbeb"/><rect x="${L}" y="${Y(70)}" width="${X(1.2)-L}" height="${B-Y(70)}" fill="#fff1f2"/><rect x="${X(1.2)}" y="${Y(70)}" width="${R-X(1.2)}" height="${B-Y(70)}" fill="#f5f3ff"/>`;
+  h+=`<g font-size="12" font-weight="700"><text x="${L+10}" y="${T+18}" fill="#15803d">Fluent</text><text x="${R-10}" y="${T+18}" fill="#b45309" text-anchor="end">Correct but slow</text><text x="${L+10}" y="${B-10}" fill="#e11d48">Fast but error-prone</text><text x="${R-10}" y="${B-10}" fill="#7c3aed" text-anchor="end">Slow &amp; incorrect</text></g>`;
+  h+=`<line x1="${X(1)}" y1="${T}" x2="${X(1)}" y2="${B}" stroke="#94a3b8" stroke-dasharray="3 3"/><text x="${X(1)+4}" y="${B+0}" font-size="10" fill="#94a3b8" dy="-4">expected</text>`;
+  h+=`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#cbd5e1"/><line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="#cbd5e1"/>`;
+  h+=`<g font-size="11" fill="#94a3b8">${[0.5,1,1.5,2,2.5].map(v=>`<text x="${X(v)}" y="${B+16}" text-anchor="middle">${v}×</text>`).join('')}${[40,60,80,100].map(v=>`<text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`).join('')}</g>`;
+  h+=`<text x="${(L+R)/2}" y="${H-4}" font-size="11.5" fill="#64748b" text-anchor="middle">Time relative to expected →</text><text transform="translate(12 ${(T+B)/2}) rotate(-90)" font-size="11.5" fill="#64748b" text-anchor="middle">Accuracy →</text>`;
+  const pts=[]; for(let i=0;i<120;i++){const cl=rnd(); let x,y; if(cl<.5){x=.6+rnd()*.6;y=72+rnd()*26}else if(cl<.68){x=1.25+rnd()*1.1;y=72+rnd()*22}else if(cl<.84){x=.45+rnd()*.7;y=38+rnd()*30}else{x=1.25+rnd()*1.2;y=35+rnd()*33} pts.push([x,y]);}
+  h+=pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="#6366f1" fill-opacity=".45"/>`).join('');
+  h+=`<a href="student-profile.html"><circle cx="${X(2.1)}" cy="${Y(80)}" r="8" fill="#d97706" stroke="#fff" stroke-width="2"/><text x="${X(2.1)-12}" y="${Y(80)+4}" font-size="12" font-weight="700" fill="#0f172a" text-anchor="end">Arjun S.</text></a>`;
+  h+=`<circle cx="${X(0.8)}" cy="${Y(80)}" r="8" fill="#16a34a" stroke="#fff" stroke-width="2"/><text x="${X(0.8)+12}" y="${Y(80)+4}" font-size="12" font-weight="700" fill="#0f172a">Ananya R.</text>`;
+  svg.innerHTML=h;
+})();
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>

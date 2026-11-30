@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pathwise-backend"
+version = "0.1.0"
+description = "Pathwise: AI-powered cognitive assessment platform (backend API)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.32",
+  "sqlalchemy[asyncio]>=2.0.36",
+  "asyncpg>=0.30",
+  "alembic>=1.14",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "email-validator>=2.2",
+  "structlog>=24.4",
+  "pyjwt>=2.10",
+  "argon2-cffi>=23.1",
+  "python-multipart>=0.0.17",
+  # Gemini on Vertex AI (Google's official SDK). Used only when PATHWISE_AI_PROVIDER=gemini.
+  "google-genai>=1.20",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "pytest-cov>=6.0",
+  "httpx>=0.28",
+  "ruff>=0.8",
+  "mypy>=1.13",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pathwise"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "ASYNC", "RUF", "SIM", "PL"]
+# E501: the formatter owns line length; long user-facing strings are allowed.
+# RUF001-003: chemistry notation (H₂O, ×, →) and Indian English text are intentional.
+ignore = ["PLR0913", "PLR2004", "S101", "RUF012", "B008", "E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.pylint]
+max-branches = 15
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "PLR0915", "PLR0917"]
+"migrations/**" = ["PLR0915"]
+"src/pathwise/cli/**" = ["S311", "PLR0912", "PLR0915", "PLR0917"]  # seed data generator
+"src/pathwise/modules/*/router.py" = ["PLR0917"]  # FastAPI endpoints take injected dependencies
+# Findings registry and report assemblers are long by nature: one branch per finding type.
+"src/pathwise/modules/analytics/engine/{findings,student,classroom}.py" = ["PLR0912", "PLR0915"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+# The failure ledger loads first (before conftest), so even a broken conftest or import is recorded.
+addopts = "-ra --strict-markers -p tests.failure_ledger"
+pythonpath = ["."]
+markers = ["integration: needs the local PostgreSQL test database"]

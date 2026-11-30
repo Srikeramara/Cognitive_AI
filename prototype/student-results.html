@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathwise · My results</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .three .card h3{display:flex;align-items:center;gap:8px}
+  .strip{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;align-items:end;height:120px;padding-top:8px}
+  .strip i{display:block;border-radius:4px 4px 2px 2px;position:relative}
+  .strip i.c{background:#818cf8}.strip i.w{background:#fb7185}
+  .strip-x{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;font-size:10px;color:var(--faint);text-align:center;margin-top:4px}
+  .exp-line{position:absolute;left:0;right:0;border-top:1.5px dashed #94a3b8}
+  details summary{cursor:pointer;font-weight:600}
+  @media(max-width:1100px){.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-role="student">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="crumbs"><a href="student-dashboard.html">Home</a> / My results / MSE-1</div>
+      <div class="page-head">
+        <div><h1>MSE-1 · Your feedback</h1><p>Results declared by Dr. Iyer on 28 Nov 2026 · Here’s what your answers <em>and</em> your approach tell us.</p></div>
+        <div class="row"><button class="btn">Review my answers</button><a class="btn primary" href="practice.html">Start my practice plan →</a></div>
+      </div>
+
+      <div class="grid g-1-2">
+        <div class="card row" style="gap:20px">
+          <div class="ring" style="--p:80"><span>80%<small>40 / 50 marks</small></span></div>
+          <div><h3>Solid result</h3><p class="muted small mt8">Up from 74% in Unit Test 2. Class average 74%.</p><div class="row wrap mt12"><span class="badge">⏱ 54 of 60 min</span><span class="badge">↺ 9 revisits</span><span class="badge">✎ 6 answer changes</span></div></div>
+        </div>
+        <div class="card" data-note="Same data, student language|Mirrors section 7.2: plain, constructive, specific. One overall takeaway first, then evidence below.">
+          <div class="card-head"><h3>The short version</h3><span class="ai-tag">✦ Personal insight</span></div>
+          <p style="font-size:15px">You clearly understand the core ideas: you got <b>92% of direct concept questions</b> right. Where you lost time and points was <b>multi-step application problems</b>, especially <b>limiting reagents</b>. That’s a fluency gap you can close with timed practice, not a knowledge gap.</p>
+        </div>
+      </div>
+
+      <div class="three mt16" data-note="The three student questions|Section 7.2 closes with: What am I doing well? Where am I getting stuck? What can I do differently? These are the page’s backbone.">
+        <div class="card" style="border-top:3px solid var(--green)">
+          <h3><span class="li-ico bg-green" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center">✓</span>What you’re doing well</h3>
+          <ul class="mt12" style="padding-left:18px;margin-bottom:0;color:var(--ink-2)">
+            <li>Molar mass &amp; mole conversions: 5/5, faster than expected</li>
+            <li>Reaction types: 3/3 correct</li>
+            <li>Your answer changes on Q3 and Q11 went <b>wrong → right</b>. Your checking works.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:3px solid #f59e0b">
+          <h3><span class="li-ico bg-amber" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center">⏱</span>Where you got stuck</h3>
+          <ul class="mt12" style="padding-left:18px;margin-bottom:0;color:var(--ink-2)">
+            <li>Multi-step problems took <b>2.1× the expected time</b> (avg 4m 10s vs 2m 00s)</li>
+            <li>Limiting reagents: 3/7 correct</li>
+            <li>You revisited Q14 and Q18 four times each before answering</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:3px solid var(--violet)">
+          <h3><span class="li-ico bg-violet" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center">→</span>What to try next time</h3>
+          <ul class="mt12" style="padding-left:18px;margin-bottom:0;color:var(--ink-2)">
+            <li>Practice multi-step problems with a <b>2:30 time target</b></li>
+            <li>Do a first pass on familiar questions, then return to long ones</li>
+            <li>Revise “which reactant runs out first” before MSE-2</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid g-3-2 mt16">
+        <div class="card" data-note="Question-by-question path|Bar height = time spent, dashed line = expected time, colour = correct/incorrect. Students can literally see where the exam got hard.">
+          <div class="card-head"><div><h3>Your path through the exam</h3><p>Bar height = time spent · colour = result</p></div><div class="legend"><span><i class="dot-i" style="background:#818cf8"></i>Correct</span><span><i class="dot-i" style="background:#fb7185"></i>Incorrect</span><span>┄ expected</span></div></div>
+          <div class="strip" id="strip"></div>
+          <div class="strip-x" id="stripx"></div>
+        </div>
+        <div class="card">
+          <h3>By topic</h3>
+          <table class="table mt12">
+            <thead><tr><th>Topic</th><th>Accuracy</th><th>Time vs expected</th></tr></thead>
+            <tbody>
+              <tr><td>Unit II · Mole concept</td><td><div class="row"><div class="meter green grow"><i style="width:100%"></i></div>5/5</div></td><td><span class="badge green">0.8× faster</span></td></tr>
+              <tr><td>Unit III · Stoichiometry</td><td><div class="row"><div class="meter grow"><i style="width:90%"></i></div>9/10</div></td><td><span class="badge amber">1.9× slower</span></td></tr>
+              <tr><td>Unit III · Limiting reagent</td><td><div class="row"><div class="meter rose grow"><i style="width:43%"></i></div>3/7</div></td><td><span class="badge rose">2.4× slower</span></td></tr>
+              <tr><td>Unit V · Reaction types</td><td><div class="row"><div class="meter green grow"><i style="width:100%"></i></div>3/3</div></td><td><span class="badge">1.0×</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid g2 mt16">
+        <div class="card" data-note="Confidence calibration (added)|Uses the optional confidence ratings. ‘Confident but wrong’ items point to a misconception worth unlearning, more urgent than ‘unsure but right’.">
+          <div class="card-head"><h3>Confidence vs. correctness</h3><span class="badge violet">Added</span></div>
+          <div class="grid g2" style="gap:8px">
+            <div class="card flat" style="background:var(--green-50)"><b style="font-size:20px">14</b><p class="small">Confident &amp; correct</p></div>
+            <div class="card flat" style="background:var(--rose-50)"><b style="font-size:20px">2</b><p class="small">Confident &amp; incorrect · <b>Q14, Q19</b> <span class="muted">possible misconception</span></p></div>
+            <div class="card flat" style="background:var(--sky-50)"><b style="font-size:20px">6</b><p class="small">Unsure &amp; correct · <span class="muted">knowledge you can trust more</span></p></div>
+            <div class="card flat" style="background:var(--surface-2)"><b style="font-size:20px">3</b><p class="small">Unsure &amp; incorrect · <span class="muted">expected gaps</span></p></div>
+          </div>
+        </div>
+        <div class="card" data-note="Explainability|Every insight can be unpacked: which signals were used and their limits. Supports the ‘indicators, not diagnoses’ principle (section 5).">
+          <h3>How we got here</h3>
+          <details class="mt12" open><summary>Signals used for your insights</summary>
+            <div class="row wrap mt8"><span class="badge">Accuracy per question</span><span class="badge">Time vs. expected time</span><span class="badge">Revisits</span><span class="badge">Answer changes</span><span class="badge">Confidence ratings</span><span class="badge">Your past unit tests</span></div>
+          </details>
+          <details class="mt12"><summary>What these insights are not</summary><p class="muted small mt8">They are patterns, not a judgement of ability, and marks are only one part of your learning. Time can reflect many things (careful reading, a noisy room). If something doesn’t fit, tell us.</p></details>
+          <div class="row mt16"><span class="muted small">Was this feedback helpful?</span><button class="btn sm">👍 Yes</button><button class="btn sm">👎 Not really</button><button class="btn sm ghost">This doesn’t sound like me</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  // time spent (s) per question, expected (s), correct?
+  const d=[[50,60,1],[48,60,1],[174,90,1],[231,150,1],[268,180,1],[41,60,1],[260,150,0],[55,60,1],[62,60,1],[240,120,1],[180,90,1],[70,60,1],[45,60,1],[330,210,0],[250,150,1],[66,90,1],[40,60,1],[310,150,0],[200,210,0],[80,90,1],[60,60,1],[230,150,1],[90,90,1],[220,150,0],[75,60,1]];
+  const max=340, strip=document.getElementById('strip');
+  strip.innerHTML=d.map(([t,e,c],i)=>`<i class="${c?'c':'w'}" style="height:${t/max*100}%" title="Q${i+1}: ${Math.floor(t/60)}m ${t%60}s (expected ${Math.floor(e/60)}m ${e%60}s)"><span class="exp-line" style="bottom:${e/t*100}%"></span></i>`).join('');
+  document.getElementById('stripx').innerHTML=d.map((_,i)=>`<span>${i+1}</span>`).join('');
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>

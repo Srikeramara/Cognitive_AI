@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathwise · Arjun Sharma · Student insight</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .replay{position:relative;height:120px;margin-top:8px}
+  .lane-lbl{font-size:11px;color:var(--muted)}
+  .sig{display:grid;grid-template-columns:1fr auto;gap:6px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+  .sig:last-child{border-bottom:0}
+  .conf-dots{display:inline-flex;gap:3px}.conf-dots i{width:8px;height:8px;border-radius:2px;background:var(--line)}.conf-dots i.on{background:var(--violet)}
+</style>
+</head>
+<body data-role="faculty">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="crumbs"><a href="class-insights.html">Class insights</a> / Students / Arjun Sharma</div>
+      <div class="page-head">
+        <div class="row" style="gap:14px"><span class="avatar lg" style="background:#d97706">AS</span><div><h1>Arjun Sharma</h1><p>B.Tech CSE · 1st Year · Semester I · Section A · Roll No. 24CSE1047 · No PwD provisions on file</p></div></div>
+        <div class="row"><button class="btn">✉ Message</button><button class="btn">📅 Schedule mentoring session</button><button class="btn primary">Send practice set</button></div>
+      </div>
+
+      <div class="grid g-2-1">
+        <div class="card" data-note="Hypothesis, not diagnosis|Section 5 design principle: insights are framed as evidence-based indicators with a confidence level AND alternative explanations, so faculty investigate rather than assume.">
+          <div class="card-head"><div class="row"><span class="badge amber">Correct but slow</span><span class="badge">MSE-1 · 40/50 (80%)</span></div><span class="ai-tag">✦ AI hypothesis · medium confidence</span></div>
+          <p style="font-size:15.5px">Arjun likely <b>understands the core concepts</b> but needs practice <b>applying them efficiently in multi-step problems</b> under time constraints. The pattern is concentrated in limiting reagents, where a prerequisite step (mass → moles) seems to be done slowly or inconsistently.</p>
+          <div class="grid g2 mt16">
+            <div class="callout good small"><span class="ci">✓</span><div><b>Supporting evidence</b><br>92% on direct concept Qs · 2.1× expected time on multi-step · 4 revisits on Q14 &amp; Q18 · pattern also seen in Unit Test 2</div></div>
+            <div class="callout warn small"><span class="ci">?</span><div><b>Other possible explanations</b><br>Deliberate checking style · reading load of word problems · test-taking environment. Worth asking in a mentoring session.</div></div>
+          </div>
+          <div class="row mt16" data-note="Insight feedback loop (added)|Faculty confirm, adjust or dismiss each insight. This keeps humans accountable and gives the model labelled feedback over time."><span class="muted small">Does this match what you know?</span><button class="btn sm">✓ Matches</button><button class="btn sm">≈ Partly</button><button class="btn sm ghost">✕ Doesn’t fit</button><span class="badge violet">Added</span></div>
+        </div>
+
+        <div class="card">
+          <h3>Signals behind this insight</h3>
+          <div class="mt8">
+            <div class="sig"><div><b class="small">Accuracy</b><p class="muted small">20/25 · errors in 1 topic</p></div><span class="conf-dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+            <div class="sig"><div><b class="small">Response time vs. own baseline</b><p class="muted small">Multi-step +110%, concept −5%</p></div><span class="conf-dots"><i class="on"></i><i class="on"></i><i></i></span></div>
+            <div class="sig"><div><b class="small">Navigation</b><p class="muted small">9 revisits, 3 skips then returned</p></div><span class="conf-dots"><i class="on"></i><i class="on"></i><i></i></span></div>
+            <div class="sig"><div><b class="small">Answer changes</b><p class="muted small">6 changes · 4 wrong→right</p></div><span class="conf-dots"><i class="on"></i><i></i><i></i></span></div>
+            <div class="sig"><div><b class="small">Confidence ratings</b><p class="muted small">Confident &amp; wrong on Q14, Q19</p></div><span class="conf-dots"><i class="on"></i><i class="on"></i><i></i></span></div>
+          </div>
+          <p class="faint small mt8">Dots = signal strength. Time alone is never treated as proof of a gap.</p>
+        </div>
+      </div>
+
+      <div class="card mt16" data-note="Attempt replay (added)|A timeline of Arjun’s path: time on each question, revisits (↺), answer changes (✎) and flags (⚑). It shows HOW the exam unfolded, e.g. skipping Q14, returning at minute 38, changing twice.">
+        <div class="card-head"><div><h3>Attempt replay · MSE-1</h3><p>54 minutes · each block is time spent on a question, in the order visited</p></div><div class="row"><span class="badge violet">Added</span><button class="btn sm">▶ Play</button></div></div>
+        <svg id="replay" viewBox="0 0 1000 150" width="100%" role="img" aria-label="Timeline of question visits"></svg>
+        <div class="legend mt8"><span><i class="dot-i" style="background:#818cf8"></i>Correct</span><span><i class="dot-i" style="background:#fb7185"></i>Incorrect</span><span>↺ revisit</span><span>✎ answer change</span><span>⚑ flag</span><span><i class="dot-i" style="background:#fde68a"></i>Over expected time</span></div>
+      </div>
+
+      <div class="grid g2 mt16">
+        <div class="card">
+          <h3>Across assessments</h3>
+          <table class="table mt8">
+            <thead><tr><th>Assessment</th><th>Marks</th><th>Pattern</th></tr></thead>
+            <tbody>
+              <tr><td>Unit Test 1</td><td>15.5/25 (62%)</td><td><span class="badge violet">Slow &amp; incorrect</span></td></tr>
+              <tr><td>Unit Test 2</td><td>18.5/25 (74%)</td><td><span class="badge amber">Correct but slow</span></td></tr>
+              <tr><td>MSE-1</td><td>40/50 (80%)</td><td><span class="badge amber">Correct but slow</span></td></tr>
+            </tbody>
+          </table>
+          <div class="callout info small mt12"><span class="ci">↗</span><div>Accuracy is rising steadily. The pace pattern is now the main lever, and it has repeated across 2 assessments, so a short mentoring session could be worthwhile.</div></div>
+        </div>
+        <div class="card" data-note="Private faculty notes|Context only the faculty mentor knows (a long commute, a conversation) lives next to the evidence, so interpretation stays human.">
+          <h3>Faculty notes <span class="muted small">· private</span></h3>
+          <textarea class="mt12" placeholder="Add context the data can’t see…">20 Nov: Arjun mentioned he travels nearly 2 hours each way by local train and is tired by evening exams. Mentoring session on Thursday went well; strong on concepts verbally.</textarea>
+          <div class="row mt8"><button class="btn sm">Save note</button><span class="faint small">Never shown to the student or used by AI without consent</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  // visits: [q, seconds, correct, flags...]
+  const v=[[1,52,1],[2,48,1],[3,40,1,'skip'],[4,231,1],[5,268,1],[6,41,1],[7,260,0],[8,55,1],[9,62,1],[10,240,1],[11,180,1,'chg'],[12,70,1],[13,45,1],[14,60,0,'skip'],[15,250,1],[16,66,1],[17,40,1],[18,120,0,'flag'],[19,200,0],[20,80,1],[21,60,1],[22,230,1],[23,90,1],[24,220,0],[25,75,1],[3,134,1,'rev','chg'],[14,270,0,'rev','chg'],[18,190,0,'rev'],[11,30,1,'rev']];
+  const exp={1:60,2:60,3:90,4:150,5:180,6:60,7:150,8:60,9:60,10:120,11:90,12:60,13:60,14:210,15:150,16:90,17:60,18:150,19:210,20:90,21:60,22:150,23:90,24:150,25:60};
+  const total=v.reduce((a,x)=>a+x[1],0), W=980; let x=10, h='';
+  h+=`<line x1="10" y1="96" x2="990" y2="96" stroke="#e2e8f0"/>`;
+  v.forEach(([q,t,c,...f])=>{const w=t/total*W; const over=t>exp[q]*1.3; const ht=Math.min(70,20+t/5);
+    if(over) h+=`<rect x="${x}" y="${96-ht-6}" width="${Math.max(w-1.5,1)}" height="4" rx="2" fill="#fbbf24"/>`;
+    h+=`<rect x="${x}" y="${96-ht}" width="${Math.max(w-1.5,1)}" height="${ht}" rx="3" fill="${c?'#818cf8':'#fb7185'}" ${f.includes('rev')?'fill-opacity=".65" stroke="#334155" stroke-dasharray="2 2"':''}><title>Q${q}: ${t}s (expected ${exp[q]}s)</title></rect>`;
+    if(w>16) h+=`<text x="${x+w/2}" y="${112}" font-size="10" fill="#64748b" text-anchor="middle">${q}</text>`;
+    let mk=[]; if(f.includes('rev'))mk.push('↺'); if(f.includes('chg'))mk.push('✎'); if(f.includes('flag'))mk.push('⚑');
+    if(mk.length) h+=`<text x="${x+w/2}" y="${96-ht-10}" font-size="12" text-anchor="middle" fill="#0f172a">${mk.join('')}</text>`;
+    x+=w;});
+  [0,10,20,30,40,50].forEach(m=>{const px=10+m*60/total*W; if(px<990) h+=`<text x="${px}" y="140" font-size="10.5" fill="#94a3b8">${m}m</text><line x1="${px}" y1="118" x2="${px}" y2="126" stroke="#cbd5e1"/>`});
+  document.getElementById('replay').innerHTML=h;
+})();
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>

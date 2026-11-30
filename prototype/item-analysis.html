@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathwise · Item intelligence</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .dist{display:grid;grid-template-columns:28px 1fr 1fr;gap:10px;align-items:center;font-size:12.5px;padding:6px 0}
+  .dist .meter{height:14px}
+  .spark{display:inline-flex;align-items:end;gap:2px;height:22px}
+  .spark i{width:5px;background:#a5b4fc;border-radius:1px}
+</style>
+</head>
+<body data-role="faculty">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="page-head">
+        <div><h1>Assessment item intelligence</h1><p>MSE-1 · Is the difficulty in the learning, or in the question?</p></div>
+        <div class="row"><span class="chip on">Flagged · 3</span><span class="chip">All 25</span></div>
+      </div>
+
+      <div class="card pad0" data-note="Item-level table|Section 9: accuracy, time vs expected, discrimination (do strong students get it right more often?) and an AI-stated reason for each flag.">
+        <table class="table">
+          <thead><tr><th>Item</th><th>Concept · format</th><th>Accuracy</th><th>Time vs expected</th><th>Discrimination</th><th>Flag</th><th></th></tr></thead>
+          <tbody>
+            <tr class="hl"><td><b>Q14</b></td><td>Limiting reagent · MCQ · Hard</td><td><div class="row"><div class="meter rose" style="width:80px"><i style="width:29%"></i></div>29%</div></td><td><span class="badge rose">2.4×</span></td><td><span class="badge rose">0.04 · very low</span></td><td class="small">Top students split B/C. <b>Possibly ambiguous</b></td><td><button class="btn sm primary">Inspect</button></td></tr>
+            <tr><td><b>Q18</b></td><td>Limiting reagent · Numeric · Hard</td><td><div class="row"><div class="meter amber" style="width:80px"><i style="width:42%"></i></div>42%</div></td><td><span class="badge amber">1.9×</span></td><td><span class="badge green">0.48 · good</span></td><td class="small">Hard but fair. <b>Genuine learning gap</b></td><td><button class="btn sm">Inspect</button></td></tr>
+            <tr><td><b>Q9</b></td><td>Molar mass · MCQ · <i>Medium</i></td><td><div class="row"><div class="meter green" style="width:80px"><i style="width:97%"></i></div>97%</div></td><td><span class="badge green">0.6×</span></td><td><span class="badge">0.08 · low</span></td><td class="small">Tagged Medium, behaves Easy. <b>Re-tag?</b></td><td><button class="btn sm">Inspect</button></td></tr>
+            <tr><td><b>Q7</b></td><td>Mole ratios · MCQ · Medium</td><td><div class="row"><div class="meter" style="width:80px"><i style="width:68%"></i></div>68%</div></td><td><span class="badge">1.2×</span></td><td><span class="badge green">0.52 · good</span></td><td class="muted small">—</td><td><button class="btn sm ghost">Inspect</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g-3-2 mt16">
+        <div class="card" data-note="Distractor analysis|Shows which option each performance group picked. When top-quartile students split between two options, it signals ambiguity rather than a knowledge gap.">
+          <div class="card-head"><div><h3>Q14 · Answer choices by performance group</h3><p>10.0 g Al + 10.0 g Cl₂: which is limiting and how much AlCl₃ forms?</p></div></div>
+          <div class="dist"><b></b><span class="muted small">Top 25% of class</span><span class="muted small">Bottom 25% of class</span></div>
+          <div class="dist"><b>A</b><div class="row"><div class="meter grow"><i style="width:4%"></i></div>4%</div><div class="row"><div class="meter grow"><i style="width:38%;background:#94a3b8"></i></div>38%</div></div>
+          <div class="dist"><b>B ✓</b><div class="row"><div class="meter green grow"><i style="width:47%"></i></div>47%</div><div class="row"><div class="meter green grow"><i style="width:18%"></i></div>18%</div></div>
+          <div class="dist"><b>C</b><div class="row"><div class="meter amber grow"><i style="width:45%"></i></div>45%</div><div class="row"><div class="meter amber grow"><i style="width:22%"></i></div>22%</div></div>
+          <div class="dist"><b>D</b><div class="row"><div class="meter grow"><i style="width:4%"></i></div>4%</div><div class="row"><div class="meter grow"><i style="width:22%;background:#94a3b8"></i></div>22%</div></div>
+          <div class="callout ai mt12"><span class="ci">✦</span><div><b>Likely cause:</b> B (12.5 g) and C (12.6 g) differ only by rounding of the molar mass of Cl₂ (70.9 vs 71.0). Strong students are choosing between two defensible answers.<div class="row mt8"><button class="btn sm ai">✦ Suggest a rewrite</button><button class="btn sm">Accept both B &amp; C</button><button class="btn sm ghost">Keep as is</button></div></div></div>
+        </div>
+
+        <div class="stack lg">
+          <div class="card" data-note="Same concept, different format|Section 9: compare performance on one concept across question formats. A big gap points to format effects, not understanding.">
+            <h3>Limiting reagents across formats</h3>
+            <div class="hbar mt12" style="grid-template-columns:120px 1fr 44px"><span>Conceptual MCQ</span><div class="meter"><i style="width:71%"></i></div><b>71%</b></div>
+            <div class="hbar" style="grid-template-columns:120px 1fr 44px"><span>Numeric</span><div class="meter amber"><i style="width:42%"></i></div><b>42%</b></div>
+            <div class="hbar" style="grid-template-columns:120px 1fr 44px"><span>Multi-step MCQ</span><div class="meter rose"><i style="width:29%"></i></div><b>29%</b></div>
+            <p class="muted small mt8">Students recognise the concept but struggle to execute it. Matches the class “correct but slow” cluster.</p>
+          </div>
+          <div class="card" data-note="Intended vs observed difficulty|Checks whether the blueprint’s difficulty tags match reality, improving future AI-generated assessments.">
+            <h3>Intended vs observed difficulty</h3>
+            <table class="table mt8">
+              <thead><tr><th>Tagged</th><th>Items</th><th>Observed accuracy</th></tr></thead>
+              <tbody>
+                <tr><td><span class="badge green">Easy</span></td><td>8</td><td>91% <span class="faint small">target 85–95</span></td></tr>
+                <tr><td><span class="badge amber">Medium</span></td><td>12</td><td>76% <span class="faint small">target 65–80</span></td></tr>
+                <tr><td><span class="badge rose">Hard</span></td><td>5</td><td>38% <span class="badge rose">below 45–60</span></td></tr>
+              </tbody>
+            </table>
+            <button class="btn sm mt12">Apply learnings to MSE-2 blueprint →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

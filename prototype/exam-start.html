@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathwise · Before you begin</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .cap{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+  .cap:last-child{border-bottom:0}
+  .yes{color:var(--green);font-weight:700}.no{color:var(--faint);font-weight:700}
+</style>
+</head>
+<body data-role="student">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content" style="max-width:1040px">
+      <div class="crumbs"><a href="student-dashboard.html">Home</a> / MSE-1</div>
+      <div class="page-head"><div><h1>Before you begin</h1><p>Mid-Semester Examination 1 (MSE-1) · CY1101 · 25 questions · 50 marks · 60 minutes</p></div></div>
+
+      <div class="grid g2">
+        <div class="card" data-note="Transparency before capture|Section 12, and a consent notice under India’s DPDP Act, 2023: clearly explain which interaction events are captured, and why, BEFORE the assessment starts. Plain language, with explicit ‘never’ items to counter surveillance fears.">
+          <h2>What Pathwise records during this exam</h2>
+          <p class="muted small mt8">Used only to give you and your faculty feedback.</p>
+          <div class="mt12">
+            <div class="cap"><span class="yes">✓</span><div><b>Time on each question</b><p class="muted small">Helps spot where questions felt harder than expected.</p></div></div>
+            <div class="cap"><span class="yes">✓</span><div><b>Navigation, skips &amp; revisits</b><p class="muted small">Shows how you managed your time across the exam.</p></div></div>
+            <div class="cap"><span class="yes">✓</span><div><b>Answer changes</b><p class="muted small">Changing an answer isn’t bad. It can mean careful checking.</p></div></div>
+            <div class="cap"><span class="no">✕</span><div><b>No webcam, microphone or screen recording</b></div></div>
+            <div class="cap"><span class="no">✕</span><div><b>No keystrokes, browsing or activity outside this exam</b></div></div>
+          </div>
+        </div>
+
+        <div class="stack lg">
+          <div class="card" data-note="How it’s used|Purpose limitation: behavioural data never changes marks automatically. It produces indicators for feedback, reviewed by faculty.">
+            <h2>How it’s used</h2>
+            <div class="list-item"><span class="li-ico bg-green">🎯</span><div><b>Your marks are based on your answers only</b><p class="muted small">Timing and navigation never change your marks.</p></div></div>
+            <div class="list-item"><span class="li-ico bg-violet">✦</span><div><b>You’ll get personal feedback</b><p class="muted small">What went well, where you got stuck, what to try next.</p></div></div>
+            <div class="list-item"><span class="li-ico bg-primary">👩‍🏫</span><div><b>Your faculty reviews insights</b><p class="muted small">AI suggestions are signals, not judgements.</p></div></div>
+          </div>
+          <div class="card" data-note="Confidence rating (added)|An optional, one-tap self-rating per question. Pairing confidence with correctness separates ‘lucky guesses’ from ‘misconceptions held confidently’, which time alone can’t do.">
+            <div class="setting" style="padding-top:0"><div><b>Rate my confidence on each question</b> <span class="badge violet">Optional</span><p>One tap: Low · Medium · High. Makes your feedback sharper.</p></div><button class="toggle on"></button></div>
+            <div class="setting"><div><b>PwD provisions</b><p>None on file · <a href="#">Apply through the PwD Cell</a> (compensatory time, scribe)</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt16">
+        <div class="row between wrap">
+          <label class="check" style="padding:0"><input type="checkbox" checked><div>I have read this consent notice and agree to these being recorded for feedback. <a href="trust-center.html#student">My rights under the DPDP Act</a></div></label>
+          <div class="row"><a class="btn" href="student-dashboard.html">Not now</a><span class="muted small">Take a breath. You’ve prepared for this.</span><a class="btn primary lg" href="exam.html">Begin MSE-1 →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

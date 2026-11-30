@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathwise · Prototype flow map</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .hero{background:radial-gradient(1200px 400px at 10% -10%,#c7d2fe 0,transparent 60%),radial-gradient(900px 400px at 100% 0,#99f6e4 0,transparent 55%),#0f1229;color:#fff;padding:56px 48px 64px}
+  .hero .wrap,.wrap{max-width:1200px;margin:0 auto}
+  .hero h1{font-size:38px;letter-spacing:-.025em;max-width:760px}
+  .hero p{color:#c7cbe0;font-size:16px;max-width:680px;margin-top:14px}
+  .pillars{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+  .pillars span{border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:5px 13px;font-size:12px;letter-spacing:.12em;color:#e0e7ff}
+  .body{padding:36px 48px}
+  .lane{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+  .stage{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+  .stage .sn{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--primary)}
+  .stage h3{font-size:15px}
+  .scr{display:block;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--surface-2);color:var(--ink);transition:.15s}
+  .scr:hover{border-color:var(--primary);background:var(--primary-50);text-decoration:none;transform:translateY(-1px)}
+  .scr b{display:block;font-size:13px}
+  .scr span{font-size:11.5px;color:var(--muted)}
+  .scr .who{float:right;font-size:10px;font-weight:700;letter-spacing:.06em;padding:1px 7px;border-radius:99px}
+  .who.f{background:var(--primary-50);color:var(--primary-600)} .who.s{background:var(--teal-50);color:var(--teal)} .who.i{background:var(--amber-50);color:var(--amber)}
+  .arrow{position:absolute;top:28px;font-size:18px;color:var(--faint)}
+  .add{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .add .k{font-size:18px}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="wrap">
+    <div class="row" style="gap:10px;margin-bottom:22px"><span class="logo" style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#818cf8,#2dd4bf);display:grid;place-items:center">◈</span><b style="font-size:18px">Pathwise</b><span class="badge" style="background:rgba(255,255,255,.1);color:#e0e7ff">Static prototype · v0.1</span></div>
+    <h1>Don’t just measure the answer. Understand the path the student took to reach it.</h1>
+    <p>An AI-powered cognitive assessment platform that connects course content, assessment creation, secure delivery and interaction signals into evidence-based insight for students and faculty.</p>
+    <div class="pillars"><span>LEARN</span><span>PRACTICE</span><span>ASSESS</span><span>UNDERSTAND</span><span>IMPROVE</span></div>
+    <div class="row mt24" style="gap:10px">
+      <a class="btn lg primary" href="login.html">▶ Start the walkthrough</a>
+      <a class="btn lg" href="#flow" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.25)">See the flow</a>
+    </div>
+  </div>
+</section>
+
+<section class="body" id="flow">
+  <div class="wrap">
+    <div class="row between mb12"><div><h2>End-to-end flow</h2><p class="muted">The five stages from the concept doc, with the screens that bring each one to life. Click any screen to jump in.</p></div>
+      <div class="legend"><span><i class="dot-i" style="background:var(--primary)"></i>Faculty</span><span><i class="dot-i" style="background:var(--teal)"></i>Student</span><span><i class="dot-i" style="background:var(--amber)"></i>Institution</span></div>
+    </div>
+
+    <div class="lane mt16">
+      <div class="stage">
+        <div class="sn">01 · COURSE CONTENT</div><h3>Course &amp; syllabus understanding</h3>
+        <a class="scr" href="login.html"><span class="who i">ALL</span><b>Sign in &amp; role</b><span>SSO, choose perspective</span></a>
+        <a class="scr" href="faculty-dashboard.html"><span class="who f">FAC</span><b>Faculty home</b><span>What needs attention now</span></a>
+        <a class="scr" href="course-setup.html"><span class="who f">FAC</span><b>Syllabus → topic map</b><span>AI extracts units, topics &amp; COs</span></a>
+      </div>
+      <div class="stage">
+        <div class="sn">02 · ASSESSMENT</div><h3>Create &amp; map assessments</h3>
+        <a class="scr" href="assessment-builder.html"><span class="who f">FAC</span><b>Assessment builder</b><span>Blueprint → AI generate → publish</span></a>
+        <div class="callout info small"><span class="ci">ⓘ</span><span>Every question carries a profile: topic, Course Outcome (CO), Bloom’s level, type, difficulty, expected time.</span></div>
+      </div>
+      <div class="stage">
+        <div class="sn">03 · STUDENT INTERACTION</div><h3>Transparent, secure delivery</h3>
+        <a class="scr" href="student-dashboard.html"><span class="who s">STU</span><b>Student home</b><span>Upcoming &amp; focus areas</span></a>
+        <a class="scr" href="exam-start.html"><span class="who s">STU</span><b>Before you begin</b><span>What’s captured &amp; why</span></a>
+        <a class="scr" href="exam.html"><span class="who s">STU</span><b>Live assessment</b><span>Interactive, with live event log</span></a>
+      </div>
+      <div class="stage">
+        <div class="sn">04 · COGNITIVE ANALYSIS</div><h3>Patterns beyond the score</h3>
+        <a class="scr" href="class-insights.html"><span class="who f">FAC</span><b>Class insights</b><span>CO attainment, accuracy × time</span></a>
+        <a class="scr" href="student-profile.html"><span class="who f">FAC</span><b>Student insight &amp; replay</b><span>Evidence, hypotheses, timeline</span></a>
+        <a class="scr" href="item-analysis.html"><span class="who f">FAC</span><b>Item intelligence</b><span>Is it the student or the question?</span></a>
+      </div>
+      <div class="stage">
+        <div class="sn">05 · ACTIONABLE SUPPORT</div><h3>Feedback that leads somewhere</h3>
+        <a class="scr" href="student-results.html"><span class="who s">STU</span><b>Personalised results</b><span>Doing well · stuck · do differently</span></a>
+        <a class="scr" href="practice.html"><span class="who s">STU</span><b>Adaptive practice</b><span>Timed drills from your patterns</span></a>
+        <a class="scr" href="student-progress.html"><span class="who s">STU</span><b>Progress over time</b><span>Earlier vs later evidence</span></a>
+      </div>
+    </div>
+
+    <div class="card mt16 row" style="gap:16px">
+      <span class="li-ico bg-amber" style="width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:18px">⛨</span>
+      <div class="grow"><h3>Trust layer, under every stage</h3><p class="muted">Transparency, purpose limitation, human oversight, privacy, fairness and student visibility are modelled as a product surface, not a policy PDF.</p></div>
+      <a class="btn" href="trust-center.html">Open Trust &amp; data centre →</a>
+    </div>
+
+    <div class="grid g-3-2 mt24">
+      <div class="card">
+        <h2>How to use this prototype</h2>
+        <div class="stack mt12">
+          <div class="list-item"><span class="li-ico bg-primary">▶</span><div><b>Walk the flow</b><p class="muted">Use the dark bar at the bottom of every screen: ◀ ▶ moves through the journey in order, ⊞ returns here.</p></div></div>
+          <div class="list-item"><span class="li-ico bg-amber">✎</span><div><b>Turn on design notes</b><p class="muted">Press <span class="mono">N</span> (or “Notes” in the bar). Numbered pins explain why each element exists and which part of the concept it implements.</p></div></div>
+          <div class="list-item"><span class="li-ico bg-teal">⇄</span><div><b>Switch perspective</b><p class="muted">The Faculty / Student switch in the top bar shows the same data through each role’s lens.</p></div></div>
+          <div class="list-item"><span class="li-ico bg-violet">✦</span><div><b>Try the live exam</b><p class="muted">On the Live assessment screen, answer, change answers, flag and navigate. The “captured events” panel shows exactly what the cognitive layer would receive.</p></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Added beyond the concept doc</h2>
+        <p class="muted small mt8">Ideas I layered in while designing. Each is tagged <span class="badge violet">Added</span> on its screen.</p>
+        <div class="stack mt12">
+          <div class="add"><span class="k">🎚</span><div><b>Optional confidence rating</b><p class="muted small">Students rate confidence per question. “Confident &amp; wrong” vs “unsure &amp; right” is a far stronger signal than time alone.</p></div></div>
+          <div class="add"><span class="k">📈</span><div><b>Personal baseline, not just peers</b><p class="muted small">Timing compared to the student’s own history first, cohort second, reducing unfair comparisons.</p></div></div>
+          <div class="add"><span class="k">♿</span><div><b>PwD-aware analysis</b><p class="muted small">Compensatory time for PwD (Divyangjan) students (20 min per hour) automatically rescales expected-time signals.</p></div></div>
+          <div class="add"><span class="k">🏛</span><div><b>CO attainment for NBA / NAAC</b><p class="muted small">Every question maps to a CO, so attainment reports come straight from assessment data instead of spreadsheets.</p></div></div>
+          <div class="add"><span class="k">⏯</span><div><b>Attempt replay timeline</b><p class="muted small">Faculty see the path through the exam: dwell, revisits, answer changes.</p></div></div>
+          <div class="add"><span class="k">👍</span><div><b>Insight feedback loop</b><p class="muted small">Faculty can confirm or dismiss an insight, which keeps humans in charge and improves the model.</p></div></div>
+          <div class="add"><span class="k">🔌</span><div><b>Moodle, Google Classroom &amp; ERP sync</b><p class="muted small">Class lists, marks and syllabus import from the tools institutes already use, so adoption doesn’t need a new silo.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="faint small mt24">Sample data only: Aranya Institute of Technology, course CY1101, Dr. Meera Iyer and Arjun Sharma are fictional. “Pathwise” is a placeholder product name.</p>
+  </div>
+</section>
+<script src="assets/proto.js"></script>
+</body>
+</html>

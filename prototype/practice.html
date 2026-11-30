@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathwise · Practice</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .block{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;gap:14px;align-items:flex-start}
+  .block.on{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-50)}
+  .hint{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:var(--surface-2);font-size:13px}
+  .hint.locked{color:var(--faint)}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:12px}
+  .cal div{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:74px;background:#fff}
+  .cal .d{color:var(--muted);font-weight:600;font-size:11px}
+  .cal .ev{margin-top:4px;padding:3px 6px;border-radius:6px;font-size:11px;font-weight:600}
+</style>
+</head>
+<body data-role="student">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="crumbs"><a href="student-results.html">MSE-1 feedback</a> / Practice plan</div>
+      <div class="page-head">
+        <div><h1>Your practice plan</h1><p>Built from your MSE-1 patterns · about 25 minutes a day until MSE-2 (14 Dec 2026)</p></div>
+        <span class="ai-tag">✦ Adapts as you practice</span>
+      </div>
+
+      <div class="grid g-1-2">
+        <div class="stack" data-note="Practice targets the pattern, not just the topic|Section 14: personalised practice sets. Block 2 targets fluency (speed on multi-step) and block 3 targets test strategy. These are different problems needing different drills.">
+          <div class="block"><span class="li-ico bg-rose">1</span><div class="grow"><b>Limiting reagents: concept refresh</b><p class="muted small">3-min explainer + 5 questions · fixes accuracy</p><div class="meter rose mt8"><i style="width:100%"></i></div><p class="faint small mt8">Completed · 4/5 correct</p></div></div>
+          <div class="block on"><span class="li-ico bg-amber">2</span><div class="grow"><b>Multi-step stoichiometry, timed</b><p class="muted small">8 problems · 2:30 target each · builds fluency</p><div class="meter amber mt8"><i style="width:37%"></i></div><p class="faint small mt8">3 of 8 · avg 3m 05s → getting faster</p></div></div>
+          <div class="block"><span class="li-ico bg-violet">3</span><div class="grow"><b>Strategy drill: first pass, then return</b><p class="muted small">Mini mock exam · 10 Qs · 15 min</p><div class="meter mt8"><i style="width:0%"></i></div><p class="faint small mt8">Unlocks after block 2</p></div></div>
+          <div class="callout info small"><span class="ci">ⓘ</span><div>Questions are new variants of the same concepts (different numbers and contexts), so you’re practising the method, not memorising answers.</div></div>
+        </div>
+
+        <div class="card">
+          <div class="row between"><div class="row"><span class="badge amber">Block 2 · Problem 4 of 8</span><span class="badge outline">CO3 · BTL-3 · Multi-step</span></div>
+            <div class="row" data-note="Time target, not a time limit|A visible pace goal for fluency practice. It never cuts the student off. It just shows how they’re trending toward exam pace."><div class="ring sm" style="--p:62;--c:#f59e0b"><span>1:34</span></div><div class="small"><b>Target 2:30</b><br><span class="muted">no penalty if over</span></div></div></div>
+          <p class="mt16" style="font-size:16px;line-height:1.6">How many grams of O₂ are needed to completely burn 11.0 g of propane (C₃H₈)?<br><span class="mono">C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</span></p>
+          <div class="row mt16"><input class="input" placeholder="Your answer" style="max-width:200px"><span class="muted">g O₂</span><button class="btn primary">Check</button></div>
+
+          <div class="mt24" data-note="Hint ladder|Graduated help: strategy → next step → worked solution. Which rung a student needs is itself a learning signal fed back into their profile.">
+            <h4>Stuck? Use a hint</h4>
+            <div class="hint"><b>Hint 1 · Strategy</b> Map the path first: grams C₃H₈ → moles C₃H₈ → moles O₂ → grams O₂.</div>
+            <div class="hint locked">🔒 Hint 2 · Next step (which ratio do you need?)</div>
+            <div class="hint locked">🔒 Worked solution</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt16" data-note="Study plan to the next assessment|Section 14: study plans aligned to upcoming assessments and known areas of difficulty. Syncs to calendar.">
+        <div class="card-head"><div><h3>Study plan · until MSE-2</h3><p>Spaced practice weighted toward your focus areas</p></div><button class="btn sm">📅 Add to calendar</button></div>
+        <div class="cal">
+          <div><span class="d">MON 30</span><div class="ev bg-amber">Timed multi-step</div></div>
+          <div><span class="d">TUE 1</span><div class="ev bg-rose">Limiting reagents</div></div>
+          <div><span class="d">WED 2</span><div class="ev bg-amber">Timed multi-step</div><div class="ev bg-sky">Quiz 3 prep</div></div>
+          <div><span class="d">THU 3</span><div class="ev bg-primary">Quiz 3</div></div>
+          <div><span class="d">FRI 4</span><div class="ev bg-violet">Strategy drill</div></div>
+          <div><span class="d">SAT 5</span><div class="ev bg-green">Rest</div></div>
+          <div><span class="d">SUN 6</span><div class="ev bg-teal">Mixed review</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>
